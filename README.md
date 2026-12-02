@@ -21,6 +21,16 @@ Pharmaceutical supplier documentation packages combine certificates, specificati
 - Generates answers with numbered sources, retrieval scores and response times.
 - Supports multiple PDF uploads through a Gradio interface.
 
+## Application preview
+
+![Original Gradio chatbot showing document processing and packaging revision Q&A](assets/chatbot-interface.png)
+
+Original capstone screenshot: the uploaded 10-page PDF is segmented into eight logical documents and 28 chunks. The answer panel displays packaging revision information and retrieval details.
+
+[View automatic routing example](assets/automatic-routing.png) · [View manual filter experiment](assets/manual-filter.png)
+
+The temperature examples illustrate the earlier routing experiment, not the final evaluation. They also show why exact numerical wording and source verification matter.
+
 ## Architecture
 ```mermaid
 flowchart TD
