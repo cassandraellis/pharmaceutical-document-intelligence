@@ -1,9 +1,25 @@
 # Pharmaceutical Document Intelligence
 
-AI-powered document extraction and retrieval-augmented generation (RAG) chatbot developed during the Pfizer AI-Powered Document Insights & Data Extraction externship through Extern.
+**AI-powered PDF processing, document classification and source-grounded question answering**
 
-## Problem
-Pharmaceutical supplier documentation packages combine certificates, specifications, declarations and qualification records. Finding specific compliance information requires identifying document boundaries and retrieving relevant evidence across mixed document types.
+Developed during the Pfizer AI-Powered Document Insights & Data Extraction externship through Extern.
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cassandraellis/pharmaceutical-document-intelligence/blob/main/Pharmaceutical_RAG_Chatbot.ipynb)
+
+[Project presentation](Pharmaceutical_RAG_Capstone.pptx) · [Technical architecture](docs/architecture.md) · [Evaluation methodology](docs/evaluation.md) · [Sample PDF](pharma-blob-sample.pdf)
+
+## Business problem
+
+Pharmaceutical supplier documentation packages combine certificates, specifications, declarations and qualification records. Finding a specific lot number, storage requirement or compliance statement requires navigating multiple document types. This prototype automates document preparation and provides a searchable question-answering interface with page-level evidence.
+
+## What the system does
+
+- Extracts digital PDF text and applies OCR when text is insufficient.
+- Identifies document types and logical document boundaries.
+- Builds a searchable vector index with page-level metadata.
+- Routes questions automatically or applies a user-selected document filter.
+- Generates answers with numbered sources, retrieval scores and response times.
+- Supports multiple PDF uploads through a Gradio interface.
 
 ## Architecture
 ```mermaid
@@ -22,8 +38,19 @@ flowchart TD
  I --> J[Gradio interface with sources]
 ```
 
-## Technology
-Python, PyMuPDF, Tesseract, LlamaIndex, BAAI/bge-small-en-v1.5, LangChain text splitters, Groq-hosted GPT-OSS-20B and Gradio.
+
+## Technology stack
+
+| Layer | Tools |
+| --- | --- |
+| Language | Python |
+| Extraction | PyMuPDF, Tesseract, Pillow |
+| Segmentation and generation | GPT-OSS-20B via Groq |
+| Chunking | LangChain text splitters |
+| Embeddings | BAAI/bge-small-en-v1.5 |
+| Retrieval | LlamaIndex VectorStoreIndex |
+| Interface | Gradio |
+| Environment | Google Colab |
 
 ## Evaluation
 The original externship sample contains 10 pages, organized into 8 logical documents and 28 chunks across 7 document types.
@@ -38,5 +65,35 @@ The original externship sample contains 10 pages, organized into 8 logical docum
 
 The updated run completed all 10 original questions after improving document-type routing and adding API rate-limit retry handling. All expected answers matched and the relevant page ranked first for every question. Precision uses a fixed denominator of five retrieved chunks. These are small-sample results on the same document and questions used to refine routing, not an independent or production benchmark. Latency varies with API conditions; similarity scores are not calibrated probabilities of correctness.
 
-## Running the project
-Open the original capstone notebook in Google Colab, install its dependencies, enter your own Groq API key when prompted, and upload the externship sample PDF. The notebook includes the chatbot, OCR test and evaluation code. Never commit API keys.
+
+## Engineering challenges
+
+**Incorrect routing:** Storage requirements and operating specifications can use similar language. Document-type descriptions and explicit distinctions were added to the routing prompt.
+
+**API limits:** RateLimitError handling retries transient failures with a 60-second delay.
+
+**Traceability:** Metadata is preserved during chunking so retrieved evidence can be linked to the original PDF and page.
+
+## Repository guide
+
+| File | Purpose |
+| --- | --- |
+| [Pharmaceutical_RAG_Chatbot.ipynb](Pharmaceutical_RAG_Chatbot.ipynb) | Complete implementation and evaluation |
+| [pharma-blob-sample.pdf](pharma-blob-sample.pdf) | Original sample document package |
+| [Pharmaceutical_RAG_Capstone.pptx](Pharmaceutical_RAG_Capstone.pptx) | Original capstone presentation |
+| [docs/architecture.md](docs/architecture.md) | Technical implementation and design trade-offs |
+| [docs/evaluation.md](docs/evaluation.md) | Evaluation methodology and limitations |
+
+## Run the project
+
+1. Open the notebook using the Colab badge above.
+2. Run the dependency installation and enter your own Groq API key when prompted.
+3. Run the pipeline and Gradio interface, then upload the sample PDF and process it.
+4. Ask a question, such as the maximum operating pressure or BSE/TSE expiry date.
+5. Run the evaluation section using the original sample PDF.
+
+Never commit API keys. Use authorized sample documents only: document text is sent to the hosted model, and the Gradio share link is public while active.
+
+## Current scope
+
+This is a working document intelligence prototype, not a production compliance platform. The index is in memory, retrieval similarity is not calibrated confidence, and evaluation on unseen documents remains future work.
