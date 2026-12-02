@@ -30,6 +30,3 @@ The original externship sample contains 10 pages, organized by the pipeline into
 
 ## Running the project
 Open the original capstone notebook in Google Colab, install its dependencies, enter your own Groq API key when prompted, and upload the externship sample PDF. The notebook includes the chatbot, OCR test and evaluation code. Never commit API keys.
-
-## Attribution
-Externship portfolio project; not an official Pfizer product or production deployment.
